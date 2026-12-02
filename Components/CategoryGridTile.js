@@ -1,11 +1,17 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 function CatergoryGridTile(title, color) {
   return (
     <View style={Styles.gridItem}>
-      <Pressable style={Styles.button}>
+      <Pressable
+        android_ripple={{ color: "#ccc" }}
+        style={(pressed) => [
+          Styles.button,
+          pressed ? Styles.buttonPressed : null,
+        ]}
+      >
         <View style={Styles.innerContainer}>
-          <Text>{title}</Text>
+          <Text style={Styles.title}>{title}</Text>
         </View>
       </Pressable>
     </View>
@@ -26,6 +32,7 @@ const Styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 8,
     backgroundColor: "white",
+    overflow: Platform.OS === "android" ? "hidden" : "visible",
   },
   innerContainer: {
     flex: 1,
@@ -35,5 +42,12 @@ const Styles = StyleSheet.create({
   },
   button: {
     flex: 1,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  buttonPressed: {
+    opacity: 0.5,
   },
 });
