@@ -10,7 +10,7 @@ function CatergoryGridTile(title, color) {
           pressed ? Styles.buttonPressed : null,
         ]}
       >
-        <View style={Styles.innerContainer}>
+        <View style={[Styles.innerContainer, { backgroundColor: color }]}>
           <Text style={Styles.title}>{title}</Text>
         </View>
       </Pressable>
@@ -39,6 +39,7 @@ const Styles = StyleSheet.create({
     padding: 16,
     justifyContent: "center",
     alignItems: "center",
+    borderRadius: 8,
   },
   button: {
     flex: 1,

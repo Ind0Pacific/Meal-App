@@ -1,7 +1,12 @@
-import { StyleSheet } from "react-native";
+import { StatusBar, StyleSheet } from "react-native";
 
 export default function App() {
-  return;
+  return (
+    <>
+      <StatusBar styles="light" />
+      <CategoriesScreen />
+    </>
+  );
 }
 
 const styles = StyleSheet.create({
