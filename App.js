@@ -1,10 +1,13 @@
+import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar, StyleSheet } from "react-native";
 
 export default function App() {
   return (
     <>
       <StatusBar styles="light" />
-      <CategoriesScreen />
+      <NavigationContainer>
+        <CategoriesScreen />
+      </NavigationContainer>
     </>
   );
 }
