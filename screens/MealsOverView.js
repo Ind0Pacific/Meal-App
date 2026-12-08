@@ -1,11 +1,18 @@
-import { View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 function MealsOverView() {
   return (
-    <View>
+    <View style={styles.container}>
       <Text>MEALS OVERVIEW SCREEN</Text>
     </View>
   );
 }
 
 export default MealsOverView;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 16,
+  },
+});
