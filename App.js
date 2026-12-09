@@ -12,8 +12,8 @@ export default function App() {
       <StatusBar styles="light" />
       <NavigationContainer>
         <Stack.Navigator>
-          <Stack.Screen name="Meals Categories" component={CategoriesScreen} />
-          <Stack.Screen name="Meals OverView" component={MealsOverView} />
+          <Stack.Screen name="MealsCategories" component={CategoriesScreen} />
+          <Stack.Screen name="MealsOverView" component={MealsOverView} />
         </Stack.Navigator>
       </NavigationContainer>
     </>

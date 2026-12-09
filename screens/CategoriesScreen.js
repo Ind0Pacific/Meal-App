@@ -2,15 +2,19 @@ import { FlatList } from "react-native";
 import CatergoryGridTile from "../Components/CategoryGridTile";
 import { CATEGORIES } from "../data/dummydata";
 
-function renderCategoryItem(itemData) {
-  return (
-    <CatergoryGridTile
-      title={itemData.item.title}
-      color={itemData.item.color}
-    />
-  );
-}
-function CatergoriesScreen() {
+function CatergoriesScreen({ navigation }) {
+  function renderCategoryItem(itemData) {
+    function pressHandler() {
+      navigation.navigate("MealsOverView");
+    }
+    return (
+      <CatergoryGridTile
+        title={itemData.item.title}
+        color={itemData.item.color}
+        onPress={pressHandler}
+      />
+    );
+  }
   return (
     <FlatList
       data={CATEGORIES}

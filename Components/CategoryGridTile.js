@@ -1,6 +1,6 @@
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
-function CatergoryGridTile(title, color) {
+function CatergoryGridTile(title, color, onPress) {
   return (
     <View style={Styles.gridItem}>
       <Pressable
@@ -9,6 +9,7 @@ function CatergoryGridTile(title, color) {
           Styles.button,
           pressed ? Styles.buttonPressed : null,
         ]}
+        onPress={onPress}
       >
         <View style={[Styles.innerContainer, { backgroundColor: color }]}>
           <Text style={Styles.title}>{title}</Text>
