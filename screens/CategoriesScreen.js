@@ -5,7 +5,9 @@ import { CATEGORIES } from "../data/dummydata";
 function CatergoriesScreen({ navigation }) {
   function renderCategoryItem(itemData) {
     function pressHandler() {
-      navigation.navigate("MealsOverView");
+      navigation.navigate("MealsOverView", {
+        categoryID: itemData.item.id,
+      });
     }
     return (
       <CatergoryGridTile

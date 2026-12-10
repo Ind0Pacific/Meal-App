@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View } from "react-native";
 
-function MealsOverView() {
+function MealsOverView({ route }) {
+  const catID = route.params.categoryID;
   return (
     <View style={styles.container}>
-      <Text>MEALS OVERVIEW SCREEN</Text>
+      <Text>MEALS OVERVIEW SCREEN - {catID} </Text>
     </View>
   );
 }
