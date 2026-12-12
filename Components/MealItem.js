@@ -1,11 +1,28 @@
-import { Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-function MealItem({ title }) {
+function MealItem({ title, imageURL }) {
   return (
     <View>
-      <Text> {title} </Text>
+      <Pressable>
+        <View>
+          <Image source={{ uri: imageURL }} />
+          <Text style={Styles.title}> {title} </Text>
+        </View>
+      </Pressable>
     </View>
   );
 }
 
 export default MealItem;
+
+const Styles = StyleSheet.create({
+  Image: {
+    window: "100%",
+    height: 200,
+  },
+  title: {
+    fontWeight: "bold",
+    textAlign: "centre",
+    fontSize: 18,
+  },
+});
