@@ -9,7 +9,9 @@ function MealsOverView({ route }) {
   });
 
   function renderMealItem(item) {
-    return <MealItem title={itemData.item} />;
+    return (
+      <MealItem title={itemData.item.title} imageURL={itemData.item.imageURL} />
+    );
   }
 
   return (
