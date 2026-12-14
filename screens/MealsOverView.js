@@ -9,9 +9,15 @@ function MealsOverView({ route }) {
   });
 
   function renderMealItem(item) {
-    return (
-      <MealItem title={itemData.item.title} imageURL={itemData.item.imageURL} />
-    );
+    const item = itemData.item;
+
+    const MealItemProp = {
+      title: item.title,
+      imageURL: item.imageURL,
+      affordability: item.affordability,
+      duration: item.duration,
+    };
+    return <MealItem {...MealItemProp} />;
   }
 
   return (
