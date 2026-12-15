@@ -2,7 +2,7 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 function MealItem({ title, imageURL, duration, complexity, affordability }) {
   return (
-    <View>
+    <View style={Styles.MealItem}>
       <Pressable>
         <View>
           <Image source={{ uri: imageURL }} />
@@ -21,6 +21,13 @@ function MealItem({ title, imageURL, duration, complexity, affordability }) {
 export default MealItem;
 
 const Styles = StyleSheet.create({
+  mealItem: {
+    margin: 16,
+    borderRadius: 8,
+    overflow: "hidden",
+    backgroudColor: "white",
+  },
+
   Image: {
     window: "100%",
     height: 200,
@@ -29,5 +36,6 @@ const Styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "centre",
     fontSize: 18,
+    margin: 8,
   },
 });
