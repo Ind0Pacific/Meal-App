@@ -8,7 +8,7 @@ function MealItem({ title, imageURL, duration, complexity, affordability }) {
           <Image source={{ uri: imageURL }} />
           <Text style={Styles.title}> {title} </Text>
         </View>
-        <View>
+        <View style={Styles.details}>
           <Text>{duration}m</Text>
           <Text>{complexity.toUpperCase()}</Text>
           <Text>{affordability.toUpperCase()}</Text>
@@ -37,5 +37,10 @@ const Styles = StyleSheet.create({
     textAlign: "centre",
     fontSize: 18,
     margin: 8,
+  },
+  details: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddind: 8,
   },
 });
