@@ -9,9 +9,9 @@ function MealItem({ title, imageURL, duration, complexity, affordability }) {
           <Text style={Styles.title}> {title} </Text>
         </View>
         <View style={Styles.details}>
-          <Text>{duration}m</Text>
-          <Text>{complexity.toUpperCase()}</Text>
-          <Text>{affordability.toUpperCase()}</Text>
+          <Text style={Styles.detailItem}>{duration}m</Text>
+          <Text style={Styles.detailItem}>{complexity.toUpperCase()}</Text>
+          <Text style={Styles.detailItem}>{affordability.toUpperCase()}</Text>
         </View>
       </Pressable>
     </View>
@@ -26,6 +26,12 @@ const Styles = StyleSheet.create({
     borderRadius: 8,
     overflow: "hidden",
     backgroudColor: "white",
+    shadowColor: "black",
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 8,
+    backgroundColor: "white",
+    overflow: Platform.OS === "android" ? "hidden" : "visible",
   },
 
   Image: {
@@ -41,6 +47,11 @@ const Styles = StyleSheet.create({
   details: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "centre",
     paddind: 8,
+  },
+  detailItem: {
+    marginHorizontal: 4,
+    fontSize,
   },
 });
