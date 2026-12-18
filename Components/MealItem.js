@@ -1,17 +1,26 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+    Image,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 function MealItem({ title, imageURL, duration, complexity, affordability }) {
   return (
     <View style={Styles.MealItem}>
       <Pressable>
-        <View>
-          <Image source={{ uri: imageURL }} />
-          <Text style={Styles.title}> {title} </Text>
-        </View>
-        <View style={Styles.details}>
-          <Text style={Styles.detailItem}>{duration}m</Text>
-          <Text style={Styles.detailItem}>{complexity.toUpperCase()}</Text>
-          <Text style={Styles.detailItem}>{affordability.toUpperCase()}</Text>
+        <View style={Styles.innerContainer}>
+          <View>
+            <Image source={{ uri: imageURL }} />
+            <Text style={Styles.title}> {title} </Text>
+          </View>
+          <View style={Styles.details}>
+            <Text style={Styles.detailItem}>{duration}m</Text>
+            <Text style={Styles.detailItem}>{complexity.toUpperCase()}</Text>
+            <Text style={Styles.detailItem}>{affordability.toUpperCase()}</Text>
+          </View>
         </View>
       </Pressable>
     </View>
@@ -24,7 +33,6 @@ const Styles = StyleSheet.create({
   mealItem: {
     margin: 16,
     borderRadius: 8,
-    overflow: "hidden",
     backgroudColor: "white",
     shadowColor: "black",
     shadowOpacity: 0.25,
@@ -53,5 +61,9 @@ const Styles = StyleSheet.create({
   detailItem: {
     marginHorizontal: 4,
     fontSize,
+  },
+  innerContainer: {
+    borderRadius: 8,
+    overflow: "hidden",
   },
 });
