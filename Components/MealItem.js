@@ -10,7 +10,11 @@ import {
 function MealItem({ title, imageURL, duration, complexity, affordability }) {
   return (
     <View style={Styles.MealItem}>
-      <Pressable>
+      <Pressable
+        android_ripple={{ color: "#ccc" }}
+        style={(pressed) => (pressed ? Styles.buttonPressed : null)}
+        onPress={onPress}
+      >
         <View style={Styles.innerContainer}>
           <View>
             <Image source={{ uri: imageURL }} />
