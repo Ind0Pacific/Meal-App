@@ -45,6 +45,9 @@ const Styles = StyleSheet.create({
     backgroundColor: "white",
     overflow: Platform.OS === "android" ? "hidden" : "visible",
   },
+  buttonPressed: {
+    opacity: 0.5,
+  },
 
   Image: {
     window: "100%",
