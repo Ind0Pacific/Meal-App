@@ -12,7 +12,14 @@ export default function App() {
       <StatusBar styles="light" />
       <NavigationContainer>
         <Stack.Navigator>
-          <Stack.Screen name="MealsCategories" component={CategoriesScreen} />
+          <Stack.Screen
+            name="MealsCategories"
+            component={CategoriesScreen}
+            options={{
+              title: "All Categories",
+              headerStyle: { backgroundColor: "#351401" },
+            }}
+          />
           <Stack.Screen name="MealsOverView" component={MealsOverView} />
         </Stack.Navigator>
       </NavigationContainer>
