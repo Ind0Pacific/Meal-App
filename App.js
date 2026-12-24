@@ -25,7 +25,16 @@ export default function App() {
               title: "All Categories",
             }}
           />
-          <Stack.Screen name="MealsOverView" component={MealsOverView} />
+          <Stack.Screen
+            name="MealsOverView"
+            component={MealsOverView}
+            options={({ route, navigation }) => {
+              const catID = route.params.categoryID;
+              return {
+                title: catID,
+              };
+            }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </>
