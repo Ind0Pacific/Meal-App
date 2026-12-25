@@ -1,12 +1,17 @@
 import { FlatList, StyleSheet, View } from "react-native";
 import MealItem from "../Components/MealItem";
-import { MEALS } from "../data/dummydata";
+import { CATEGORIES, MEALS } from "../data/dummydata";
 
-function MealsOverView({ route }) {
+function MealsOverView({ route, navigation }) {
   const catID = route.params.categoryID;
   const displayedMeals = MEALS.filter((mealItem) => {
     return mealItem.categoryID.indexof(catID) >= 0;
   });
+
+  const categoryTitle = CATEGORIES.find(
+    (category) => category.id === catID,
+  ).title;
+  navigation.setOptions({});
 
   function renderMealItem(item) {
     const item = itemData.item;

@@ -28,12 +28,12 @@ export default function App() {
           <Stack.Screen
             name="MealsOverView"
             component={MealsOverView}
-            options={({ route, navigation }) => {
+            /*  options={({ route, navigation }) => {
               const catID = route.params.categoryID;
               return {
                 title: catID,
               };
-            }}
+            }} */
           />
         </Stack.Navigator>
       </NavigationContainer>
