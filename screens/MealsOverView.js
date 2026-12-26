@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 import MealItem from "../Components/MealItem";
 import { CATEGORIES, MEALS } from "../data/dummydata";
@@ -8,10 +9,14 @@ function MealsOverView({ route, navigation }) {
     return mealItem.categoryID.indexof(catID) >= 0;
   });
 
-  const categoryTitle = CATEGORIES.find(
-    (category) => category.id === catID,
-  ).title;
-  navigation.setOptions({});
+  useEffect(() => {
+    const categoryTitle = CATEGORIES.find(
+      (category) => category.id === catID,
+    ).title;
+    navigation.setOptions({
+      title: categoryTitle,
+    });
+  }, [catID, navigation]);
 
   function renderMealItem(item) {
     const item = itemData.item;
